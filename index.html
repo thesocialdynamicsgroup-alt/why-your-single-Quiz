@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Are You Still Single? | Social Dynamics Group</title>
+<meta name="description" content="A 2-minute diagnosis that tells you the real reason you're still single — and exactly how to fix it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --soft: #6b6b6b;
+    --faint: #9a9a9a;
+    --line: #e5e2dc;
+    --paper: #ffffff;
+    --accent: #1a1a1a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.5;
+  }
+  .frame {
+    width: 100%;
+    max-width: 560px;
+    padding: 40px 24px 64px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--faint);
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .screen { display: none; animation: fadeUp 0.45s ease both; }
+  .screen.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen { animation: none; }
+  }
+
+  /* Intro */
+  .intro-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.12;
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+  .intro-sub {
+    font-size: 21px;
+    color: var(--soft);
+    text-align: center;
+    margin: 24px auto 0;
+    max-width: 420px;
+    font-style: italic;
+  }
+  .intro-points {
+    margin: 40px auto 0;
+    max-width: 380px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+  }
+  .intro-points p {
+    font-size: 18px;
+    color: var(--ink);
+    text-align: center;
+    padding: 6px 0;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin: 40px auto 0;
+    padding: 18px 24px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn:focus-visible { outline: 3px solid var(--faint); outline-offset: 3px; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--soft);
+    border: 1px solid var(--line);
+    margin-top: 14px;
+  }
+  .fine {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  /* Quiz */
+  .progress-track {
+    height: 2px;
+    background: var(--line);
+    margin-bottom: 12px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--ink);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  .q-count {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 28px;
+  }
+  .q-text {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--line);
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    color: var(--ink);
+    cursor: pointer;
+    line-height: 1.35;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt:hover { border-color: var(--ink); }
+  .opt:focus-visible { outline: 3px solid var(--faint); outline-offset: 2px; }
+  .opt:active { background: #f6f4f0; }
+
+  /* Result */
+  .result-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--soft);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .result-name {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .result-body {
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 18px;
+  }
+  .result-body em { font-style: italic; }
+  .result-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--ink);
+    margin: 32px auto;
+  }
+  .result-fix-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--soft);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .result-fix {
+    font-size: 21px;
+    text-align: center;
+    max-width: 440px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+  .signature {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--faint);
+    text-align: center;
+    margin-top: 48px;
+    line-height: 1.8;
+  }
+  .signature a { color: var(--soft); text-decoration: underline; }
+
+  @media (max-width: 400px) {
+    h1 { font-size: 36px; }
+    .q-text { font-size: 26px; }
+    .result-name { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="brand">Social Dynamics Group</div>
+
+  <!-- INTRO -->
+  <div class="screen active" id="intro">
+    <div class="intro-kicker">Start here — your 2-minute diagnosis</div>
+    <h1>Why are you<br>still single?</h1>
+    <p class="intro-sub">It's not your looks. It's not your money. It's one of three patterns — and everything inside this community is built to fix yours. This quiz tells you which one is holding you back.</p>
+    <div class="intro-points">
+      <p>8 questions</p>
+      <p>Brutally honest result</p>
+      <p>Your exact starting point in the classroom</p>
+    </div>
+    <button class="btn" onclick="startQuiz()">Start the diagnosis</button>
+    <p class="fine">Answer honestly — nobody sees this but you. Your result shapes your entire 90-day journey.</p>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="quiz">
+    <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    <div class="q-count" id="qcount">Question 1 of 8</div>
+    <div class="q-text" id="qtext"></div>
+    <div id="opts"></div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="screen" id="result">
+    <div class="result-kicker">Your diagnosis</div>
+    <div class="result-name" id="rname"></div>
+    <div id="rbody"></div>
+    <div class="result-divider"></div>
+    <div class="result-fix-label">The fix</div>
+    <p class="result-fix" id="rfix"></p>
+    <a class="btn" id="cta" href="https://www.skool.com/social-dynamics-group-5502/classroom/d23bebc2?md=b7249d3f578f4f499ec587995435a545" target="_blank" rel="noopener">Work With Me One On One</a>
+    <button class="btn ghost" onclick="restart()">Retake the quiz</button>
+    <div class="signature">
+      Built by Coach John — Social Dynamics Group<br>
+      Serious about going faster? DM me the word <strong>READY</strong> and I'll tell you about working with me one on one.
+    </div>
+  </div>
+</div>
+
+<script>
+  // hb = Heartbroken Man, iv = Invisible Man, vs = Validation Seeker
+  const questions = [
+    {
+      q: "When you think about your dating life right now, the first feeling that comes up is…",
+      a: [
+        { t: "Grief. There's someone I still can't get past.", p: "hb" },
+        { t: "Frustration. I do everything right and nothing happens.", p: "iv" },
+        { t: "Anxiety. I never know where I stand with women.", p: "vs" }
+      ]
+    },
+    {
+      q: "A woman you like hasn't texted back in two days. What's happening in your head?",
+      a: [
+        { t: "I'm comparing her to my ex — or wondering what my ex is doing.", p: "hb" },
+        { t: "Honestly, this is just what always happens. I expected it.", p: "iv" },
+        { t: "I've reread the conversation ten times looking for what I did wrong.", p: "vs" }
+      ]
+    },
+    {
+      q: "Which sentence stings the most to read?",
+      a: [
+        { t: "\"She's moved on. Have you?\"", p: "hb" },
+        { t: "\"You're such a great guy… as a friend.\"", p: "iv" },
+        { t: "\"She can tell how much you need her approval.\"", p: "vs" }
+      ]
+    },
+    {
+      q: "When was the last time you felt genuinely confident around a woman you were attracted to?",
+      a: [
+        { t: "In my last relationship. I haven't been the same since it ended.", p: "hb" },
+        { t: "Honestly? I'm confident with women — until attraction enters the picture.", p: "iv" },
+        { t: "When she was giving me clear signs she liked me. When it's uncertain, I fall apart.", p: "vs" }
+      ]
+    },
+    {
+      q: "Your friends would describe your dating situation as…",
+      a: [
+        { t: "\"He's still hung up on her.\"", p: "hb" },
+        { t: "\"He's a great catch — women just don't see it.\"", p: "iv" },
+        { t: "\"His mood depends entirely on how it's going with whoever he's talking to.\"", p: "vs" }
+      ]
+    },
+    {
+      q: "A first date goes well but she doesn't want a second one. Your reaction?",
+      a: [
+        { t: "It confirms what I already believe — no one will compare to what I lost.", p: "hb" },
+        { t: "Not surprised. Getting the first date was already the miracle.", p: "iv" },
+        { t: "It ruins my whole week. I take it as proof something is wrong with me.", p: "vs" }
+      ]
+    },
+    {
+      q: "What do you actually want most right now?",
+      a: [
+        { t: "To feel like myself again — the man I was before it all fell apart.", p: "hb" },
+        { t: "To finally be seen as an option — not the backup, not the friend.", p: "iv" },
+        { t: "To stop needing her response to feel okay about myself.", p: "vs" }
+      ]
+    },
+    {
+      q: "Be honest — what's really keeping you stuck?",
+      a: [
+        { t: "I'm still living in the past. Part of me doesn't want to let go.", p: "hb" },
+        { t: "I don't know how to create attraction. Nobody ever taught me.", p: "iv" },
+        { t: "My confidence lives and dies by how women respond to me.", p: "vs" }
+      ]
+    }
+  ];
+
+  const results = {
+    hb: {
+      name: "The Heartbroken Man",
+      body: [
+        "You didn't just lose her. You lost the version of yourself that existed when you were with her — and you've been trying to date as a man who no longer exists.",
+        "Here's the truth most men in your position never hear: <em>you can't attract someone new while you're still auditioning for someone who left.</em> Every woman you meet can feel that part of you is somewhere else.",
+        "Start here: remove her from your daily inputs — mute, unfollow, archive the photos. You can't rebuild in a room she's still standing in. Then reclaim one thing you gave up during the relationship — the hobby, the friends, the routine that was yours before it became \"ours.\" And write down who you were at your best, because that man isn't gone. He's just buried under someone else's memory — and every day you invest in yourself, you dig another piece of him out."
+      ],
+      fix: "Work through every lesson in the classroom — that's your 90-day rebuild. And if you're truly serious about your transformation and want results faster, work with me one on one. DM me the word READY."
+    },
+    iv: {
+      name: "The Invisible Man",
+      body: [
+        "You're not invisible because you're not enough. You're invisible because kindness, reliability, and being a \"good guy\" are qualities women appreciate — <em>after</em> attraction exists. They don't create it.",
+        "Nobody ever taught you the difference between being liked and being desired. So you've been running the wrong playbook your whole life and blaming yourself for the results.",
+        "Start here: stop leading with agreeableness — next conversation with a woman, state one real opinion and hold it. Make your interest known early; the friendzone is built by men who hide their intent and hope she guesses. And practice taking up space: slow your speech, hold eye contact one beat longer than comfortable, stop laughing at things that aren't funny. Being seen isn't about doing more — it's about hiding less."
+      ],
+      fix: "Complete every lesson in the classroom — that's how you become impossible to miss. And if you're truly serious about your transformation and want it faster, work with me one on one. DM me the word READY."
+    },
+    vs: {
+      name: "The Validation Seeker",
+      body: [
+        "Your problem isn't women. It's that your self-worth is outsourced to them. When she responds, you're a king. When she goes quiet, you're worthless. That's not attraction — that's dependence, and women feel it instantly.",
+        "Here's the part nobody tells you: <em>the anxiety you feel waiting for her reply was never about her.</em> It's about what her silence confirms you already believe about yourself.",
+        "Start here: stop checking your phone after you text her — put it in another room for an hour. Rejection therapy works for you: get told no on purpose, weekly, until it loses its charge. And build one thing in your life that's yours — the gym, a skill, a mission — so her reply is never the most interesting thing happening in your day. A woman's attention should be a bonus to your life, not the source of it."
+      ],
+      fix: "Go through every lesson in the classroom — that's how you build self-worth that doesn't depend on her reply. And if you're truly serious about your transformation and want faster results, work with me one on one. DM me the word READY."
+    }
+  };
+
+  let current = 0;
+  const scores = { hb: 0, iv: 0, vs: 0 };
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    el.classList.remove('active');
+    void el.offsetWidth;
+    el.classList.add('active');
+    window.scrollTo({ top: 0 });
+  }
+
+  function startQuiz() {
+    current = 0;
+    scores.hb = 0; scores.iv = 0; scores.vs = 0;
+    show('quiz');
+    renderQuestion();
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    document.getElementById('bar').style.width = ((current) / questions.length * 100) + '%';
+    document.getElementById('qcount').textContent = 'Question ' + (current + 1) + ' of ' + questions.length;
+    document.getElementById('qtext').textContent = q.q;
+    const box = document.getElementById('opts');
+    box.innerHTML = '';
+    shuffle(q.a).forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = opt.t;
+      b.onclick = () => pick(opt.p);
+      box.appendChild(b);
+    });
+  }
+
+  function pick(p) {
+    scores[p]++;
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+      const quiz = document.getElementById('quiz');
+      quiz.classList.remove('active');
+      void quiz.offsetWidth;
+      quiz.classList.add('active');
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    let top = 'iv';
+    if (scores.hb >= scores.iv && scores.hb >= scores.vs) top = 'hb';
+    else if (scores.vs > scores.hb && scores.vs >= scores.iv) top = 'vs';
+    const r = results[top];
+    document.getElementById('rname').textContent = r.name;
+    document.getElementById('rbody').innerHTML = r.body.map(p => '<p class="result-body">' + p + '</p>').join('');
+    document.getElementById('rfix').textContent = r.fix;
+    show('result');
+  }
+
+  function restart() {
+    show('intro');
+  }
+</script>
+</body>
+</html>
